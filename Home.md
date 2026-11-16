@@ -4,11 +4,12 @@ A small Wi-Fi controller that runs the hot-water recirculation pump at the house
 running on 120 VAC at about 30 W. The controller runs the pump only when someone is home and only when the hot-water
 return line has cooled, so hot water arrives quickly without the pump running all day.
 
-![The controller in its enclosure](images/enclosure.jpg)
+![The controller in its enclosure](images/enclosure-2026-11-16.jpg)
 
-*The repackaged controller (November 2026). On the DIN rail: a Mean Well HDR-15-5 5 V supply (left) and the
-Waveshare ESP32-S3-Relay-1CH (right). The line cord comes in, and the pump plugs into the switched cord connector
-(yellow).*
+*The controller as built (November 16, 2026). On the DIN rail: a Mean Well HDR-15-5 5 V supply (left) and the
+Waveshare ESP32-S3-Relay-1CH (right). The line cord and the pump cord come in through strain reliefs in the
+bottom. The DS18B20 probe cable (coiled at the top) comes in on the right, with its 4.7 kΩ pull-up beside the
+board.*
 
 ## In short
 

@@ -39,8 +39,8 @@ the pipe, not the room.
 
 ## Notes on the enclosure
 
-- Use a cable gland or strain relief where each cord enters, so a tug on a cord can't pull on the splices, and the
-  lid can close and seal.
+- Each cord enters through a strain relief in the bottom of the box, so a tug on a cord doesn't pull on the
+  splices, and the lid closes. The probe cable enters on the right side.
 - Keep the 120 VAC splices and the relay wiring away from the low-voltage probe and button leads.
 - The relay is rated 10 A. The pump draws about 0.25 A.
 - Bond the ground (green) straight through from the line cord to the pump's connector.
