@@ -28,6 +28,8 @@ no changes. Once it's on the cabin's network:
    - `./rcctl cmd phone add aa:bb:cc:dd:ee:ff name`
 3. Pair Hue: press the bridge's round link button, then within 30 s run `./rcctl cmd hue pair <bridge ip>`.
 4. Check `./rcctl status`: `return_F` should show the return-line temperature and `someone_home` should be true.
+5. Run `./rcctl cmd guests`. Any private-address device listed that stays at the cabin when nobody is there (an
+   iPad, say) should be excluded with `./rcctl cmd guest ignore <mac>`.
 
 `rcctl` uses `http://recirc` by default. Run `export RCCTL_HOST=recirc.local` if the bare name doesn't resolve.
 
@@ -46,6 +48,8 @@ Send these over USB serial, or with `./rcctl cmd ...` on the LAN (that needs the
 | `set hold <min>` | How long someone counts as home after the last phone or light sighting (default 60) |
 | `set quiet 23-7` | No scheduled runs in these hours |
 | `phone add <mac> <name>`, `phone del <mac>`, `phones` | Manage the family phone list |
+| `guests`, `guests on\|off` | List the private-address devices seen / count them as presence or not (default on) |
+| `guest ignore <mac>`, `guest unignore <mac>` | Exclude a private-address device that is always there |
 | `hue pair <ip>`, `hue forget` | Pair with or forget the Hue bridge |
 | `upload on\|off` | Telemetry to bedichek.org |
 | `update check` | Look for new firmware now |

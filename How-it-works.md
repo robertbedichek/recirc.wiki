@@ -27,13 +27,20 @@ Someone counts as home if, within the last `hold` minutes (60 by default), eithe
 - **A family phone was on the Wi-Fi.** Every 2 minutes the controller sends an ARP request (the network's
   address lookup) to every address in its own /24 subnet. It then checks the replies against a list of registered
   phone MAC addresses. Because it uses whatever subnet DHCP gave it, it works the same on any network.
-  - Only phones on the list count. Guests' phones are not detected.
   - iPhones use a private, sometimes rotating, address per network, so set each family phone's **Private Wi-Fi
     Address** to **Fixed** for the cabin network, then register that address.
+- **Any device with a private Wi-Fi address was on the Wi-Fi** (`guests`, on by default). The same sweep notes every
+  other device whose MAC address is *locally administered*, the randomized kind phones use on Wi-Fi. Fixed gear
+  like the router, Hue bridge, cameras and a computer left on uses its real, manufacturer-assigned address, so it
+  never counts. Visitors' phones therefore count without being registered.
+  - Why not just "any device that joins"? Always-on gear drops off and rejoins on its own (sleep, address renewal,
+    roaming), which would make the house look occupied when it's empty.
+  - A private-address device that stays at the cabin, such as an iPad, would keep the house "occupied". List what
+    has been seen with `guests`, and exclude a device with `guest ignore <mac>`.
 - **A Hue light changed.** Every minute it reads the Hue bridge's local API and fingerprints every light's on/off
   state and brightness. A changed fingerprint means someone switched or dimmed a light.
 
-If neither phones nor Hue are set up, it assumes someone is home. `mode home` and `mode away` override presence.
+If phones, guests and Hue are all off, it assumes someone is home. `mode home` and `mode away` override presence.
 
 ## Time
 
@@ -50,11 +57,19 @@ Example lines:
 
 ```
 2026-11-16 14:20:00 run schedule warm secs 34 start 61.2 end 65.4 peak 65.6
-2026-11-16 14:25:00 status T 64.2 home 1 phone 12 hue 45 lights 3/41 runs 14 secs 410 rssi -62
+2026-11-16 14:25:00 status T 64.2 home 1 phone 12 guest 3 devices 2 hue 45 lights 3/41 runs 14 secs 410 rssi -62
+2026-11-16 14:26:10 arrive guest 1 present 2
 # 2026-11-16 14:04:22 alert no return-line probe on the 1-Wire bus
 ```
 
-In `status` lines, `phone` and `hue` are minutes since last seen (−1 means never), and `lights` is lights on / total.
+In `status` lines, `phone`, `guest` and `hue` are minutes since last seen (−1 means never), `devices` is how many guest
+devices were seen within the hold time, and `lights` is lights on / total. An `arrive` line means a family phone or
+guest device appeared after being away longer than the hold time. The file is public, so it holds no MAC addresses
+or names.
+
+The chart on [bedichek.org/home](https://bedichek.org/home/) shows each pump run as a triangle (hover for the
+trigger, length and temperatures), with rows of dots above for "someone home", family phone, guest device and Hue
+light, purple stars for arrivals, and × for alerts.
 
 On the local network, `http://recirc.local/status` returns the current state as JSON, and `http://recirc.local/log`
 returns recent output.

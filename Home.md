@@ -17,8 +17,8 @@ Waveshare ESP32-S3-Relay-1CH (right). The line cord comes in, and the pump plugs
 - It runs only when someone is home, and never between 11 PM and 7 AM.
 - It never runs the pump without a working return-line temperature reading.
 - A run-now button runs the pump at any time.
-- **Someone is home** when a family phone has been seen on the Wi-Fi, or a Hue light has been switched or dimmed,
-  within the last hour.
+- **Someone is home** when, within the last hour, a family phone or any guest's phone has been seen on the Wi-Fi,
+  or a Hue light has been switched or dimmed.
 - It posts telemetry to bedichek.org and pulls its own firmware updates from there. It needs no VPN or open ports
   at the house.
 
