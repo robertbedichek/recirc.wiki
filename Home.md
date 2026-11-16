@@ -22,6 +22,11 @@ Waveshare ESP32-S3-Relay-1CH (right). The line cord comes in, and the pump plugs
 - It posts telemetry to bedichek.org and pulls its own firmware updates from there. It needs no VPN or open ports
   at the house.
 
+## Live data
+
+[bedichek.org/home](https://bedichek.org/home/) plots the return-line temperature, pump runs and presence, alongside the
+other house controllers. It also links the raw `recirc.txt` (the last 3 days) and a daily archive.
+
 ## Pages
 
 - [[Hardware]]: parts, enclosure, wiring and the temperature probe
