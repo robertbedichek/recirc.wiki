@@ -37,8 +37,9 @@ Someone counts as home if, within the last `hold` minutes (60 by default), eithe
     roaming), which would make the house look occupied when it's empty.
   - A private-address device that stays at the cabin, such as an iPad, would keep the house "occupied". List what
     has been seen with `guests`, and exclude a device with `guest ignore <mac>`.
-- **A Hue light changed.** Every minute it reads the Hue bridge's local API and fingerprints every light's on/off
-  state and brightness. A changed fingerprint means someone switched or dimmed a light.
+- **A Hue light changed.** Every minute it reads each paired Hue bridge's local API (up to four; the cabin has
+  three) and fingerprints every light's on/off state and brightness. A changed fingerprint means someone switched
+  or dimmed a light.
 
 If phones, guests and Hue are all off, it assumes someone is home. `mode home` and `mode away` override presence.
 
@@ -70,6 +71,34 @@ or names.
 The chart on [bedichek.org/home](https://bedichek.org/home/) shows each pump run as a triangle (hover for the
 trigger, length and temperatures), with rows of dots above for "someone home", family phone, guest device and Hue
 light, purple stars for arrivals, and × for alerts.
+
+## Hue batteries
+
+The coin cells in the cabin's Hue dimmers last about a year, much less than the same switches in Palo Alto. To find
+out why, the controller also watches the Hue accessories. Once after it starts, and then every day at 09:00, it reads
+each bridge's battery-powered accessories (dimmers, buttons, tap dials and motion sensors) and its Zigbee channel:
+
+```
+2026-11-18 09:00:00 hue radio 143 zigbee 25 wifi 6
+2026-11-18 09:00:00 hue battery 143.2 87 reachable 1 model RWL022
+```
+
+`143.2` is the bridge's last address byte and the bridge's id for the accessory. `rcctl cmd hue batteries` shows
+their names, which stay out of the public file. `wifi` is the 2.4 GHz channel of the access point the controller is
+on. Hue and 2.4 GHz Wi-Fi share a band, so a Zigbee channel that overlaps the Wi-Fi channel makes the switches
+retry, and that drains their cells. A battery at 15% or less raises one alert.
+
+The server copies these lines into `recirc_hue.txt` every morning and keeps them indefinitely. The page draws each
+accessory's battery level over time, with a table of drain rates (% per month) and whether each bridge's Zigbee
+channel overlaps the Wi-Fi channel.
+
+| Wi-Fi 2.4 GHz channel | Clear Hue channels | Overlapping |
+|---|---|---|
+| 1 | 20, 25 | 11 (15 is near the edge) |
+| 6 | 11, 25 | none (15 and 20 are near the edges) |
+| 11 | 11, 15 | none (20 and 25 are near the edges) |
+
+Keep each bridge 3 to 6 ft from the nearest Wi-Fi router or satellite, and set the 2.4 GHz channel width to 20 MHz.
 
 On the local network, `http://recirc.local/status` returns the current state as JSON, and `http://recirc.local/log`
 returns recent output.

@@ -26,7 +26,9 @@ no changes. Once it's on the cabin's network:
    - Settings → Wi-Fi → (the cabin network) → **Private Wi-Fi Address: Fixed**
    - Read the **Wi-Fi Address** on that screen.
    - `./rcctl cmd phone add aa:bb:cc:dd:ee:ff name`
-3. Pair Hue: press the bridge's round link button, then within 30 s run `./rcctl cmd hue pair <bridge ip>`.
+3. Pair Hue: for each bridge (the cabin's are .143, .144 and .145), press its round link button, then within 30 s
+   run `./rcctl cmd hue pair <bridge ip>`. `./rcctl cmd hue` lists the bridges with their Zigbee channels, and
+   battery readings start 3 minutes later.
 4. Check `./rcctl status`: `return_F` should show the return-line temperature and `someone_home` should be true.
 5. Run `./rcctl cmd guests`. Any private-address device listed that stays at the cabin when nobody is there (an
    iPad, say) should be excluded with `./rcctl cmd guest ignore <mac>`.
@@ -50,7 +52,9 @@ Send these over USB serial, or with `./rcctl cmd ...` on the LAN (that needs the
 | `phone add <mac> <name>`, `phone del <mac>`, `phones` | Manage the family phone list |
 | `guests`, `guests on\|off` | List the private-address devices seen / count them as presence or not (default on) |
 | `guest ignore <mac>`, `guest unignore <mac>` | Exclude a private-address device that is always there |
-| `hue pair <ip>`, `hue forget` | Pair with or forget the Hue bridge |
+| `hue` | List the paired bridges: lights on, Zigbee channel, and this board's Wi-Fi channel |
+| `hue pair <ip>`, `hue forget [ip]` | Pair a Hue bridge (up to four) / forget one, or all |
+| `hue batteries` | Battery level of each Hue accessory, with names, and read them again now |
 | `upload on\|off` | Telemetry to bedichek.org |
 | `update check` | Look for new firmware now |
 | `reboot` | Restart |
