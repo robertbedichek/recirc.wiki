@@ -7,7 +7,7 @@ Requirements: `arduino-cli` with the esp32 core, plus the OneWire and DallasTemp
 The build uses FQBN `esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=opi,CDCOnBoot=cdc`,
 which gives two 3 MB update slots. Updates over the air can't change this partition layout.
 
-1. `./rcctl wifi`: enter the cabin's Wi-Fi name and password, and optionally a second network for testing
+1. `./rcctl wifi`: enter the house's Wi-Fi name and password, and optionally a second network for testing
    elsewhere. They're kept in `~/.config/recirc/wifi`, never in git. The board joins whichever network it sees,
    preferring the first, and scans again after 3 minutes without Wi-Fi.
 2. Connect the board by USB-C and run `./rcctl flash`.
@@ -16,21 +16,21 @@ which gives two 3 MB update slots. Updates over the air can't change this partit
 `rcctl` keeps its other secrets in `~/.config/recirc/` as well: the LAN command token, the telemetry token and the
 firmware token. They're created on first use and compiled into the firmware (`secrets.h`, which is git-ignored).
 
-## At the cabin
+## At the house
 
 The controller gets its address from DHCP and sweeps whatever /24 subnet it lands on, so moving between networks needs
-no changes. Once it's on the cabin's network:
+no changes. Once it's on the house's network:
 
 1. `./rcctl cmd upload on`: start telemetry and Pushover alerts.
 2. Register the phones. For each family phone:
-   - Settings → Wi-Fi → (the cabin network) → **Private Wi-Fi Address: Fixed**
+   - Settings → Wi-Fi → (the house network) → **Private Wi-Fi Address: Fixed**
    - Read the **Wi-Fi Address** on that screen.
    - `./rcctl cmd phone add aa:bb:cc:dd:ee:ff name`
-3. Pair Hue: for each bridge (the cabin's are .143, .144 and .145), press its round link button, then within 30 s
+3. Pair Hue: for each bridge, press its round link button, then within 30 s
    run `./rcctl cmd hue pair <bridge ip>`. `./rcctl cmd hue` lists the bridges with their Zigbee channels, and
    battery readings start 3 minutes later.
 4. Check `./rcctl status`: `return_F` should show the return-line temperature and `someone_home` should be true.
-5. Run `./rcctl cmd guests`. Any private-address device listed that stays at the cabin when nobody is there (an
+5. Run `./rcctl cmd guests`. Any private-address device listed that stays at the house when nobody is there (an
    iPad, say) should be excluded with `./rcctl cmd guest ignore <mac>`.
 
 `rcctl` uses `http://recirc` by default. Run `export RCCTL_HOST=recirc.local` if the bare name doesn't resolve.
