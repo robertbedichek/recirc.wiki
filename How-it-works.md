@@ -88,10 +88,14 @@ their names, which stay out of the public file. `wifi` is the 2.4 GHz channel of
 on. Hue and 2.4 GHz Wi-Fi share a band, so a Zigbee channel that overlaps the Wi-Fi channel makes the switches
 retry, and that drains their cells.
 
-The battery percentage itself is no guide: in Palo Alto, ten of eleven v2 dimmers read 1% while still working, and the
-office dimmer's "1%" cell measured 3.05 V (a fresh one is 3.25 V). Instead, every hour the controller checks the
-bridges, without logging, and raises an alert when an accessory that was reachable stops responding. A switch usually
-quits when its cell, though still near 3 V unloaded, sags too far while transmitting, and cold makes that sag worse.
+What the percentage means: a v2 dimmer's scale runs from about 3.0 V (0%) to 3.25 V (100%). In Palo Alto
+(2026-11-18), the office dimmer read 1% with a cell measuring 3.05 V, and 100% within 20 minutes of a fresh 3.25 V cell.
+A dimmer quits a little under 3 V, because its cell sags while it transmits, and cold makes that sag worse. So 1% means
+near this dimmer's cutoff, though a lithium coin cell can sit just under 3 V for a long time. Ten of eleven Palo Alto v2
+dimmers read 1% that day and still worked.
+
+Every hour the controller also checks the bridges, without logging, and raises an alert when an accessory that was
+reachable stops responding.
 
 The server copies these lines into `recirc_hue.txt` every morning and keeps them indefinitely. The page draws each
 accessory's battery level over time, with a table of drain rates (% per month) and whether each bridge's Zigbee
