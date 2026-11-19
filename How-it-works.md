@@ -86,7 +86,12 @@ each bridge's battery-powered accessories (dimmers, buttons, tap dials and motio
 `143.2` is the bridge's last address byte and the bridge's id for the accessory. `rcctl cmd hue batteries` shows
 their names, which stay out of the public file. `wifi` is the 2.4 GHz channel of the access point the controller is
 on. Hue and 2.4 GHz Wi-Fi share a band, so a Zigbee channel that overlaps the Wi-Fi channel makes the switches
-retry, and that drains their cells. A battery at 15% or less raises one alert.
+retry, and that drains their cells.
+
+The battery percentage itself is no guide: in Palo Alto, ten of eleven v2 dimmers read 1% while still working, and the
+office dimmer's "1%" cell measured 3.05 V (a fresh one is 3.25 V). Instead, every hour the controller checks the
+bridges, without logging, and raises an alert when an accessory that was reachable stops responding. A switch usually
+quits when its cell, though still near 3 V unloaded, sags too far while transmitting, and cold makes that sag worse.
 
 The server copies these lines into `recirc_hue.txt` every morning and keeps them indefinitely. The page draws each
 accessory's battery level over time, with a table of drain rates (% per month) and whether each bridge's Zigbee
